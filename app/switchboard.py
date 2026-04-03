@@ -46,21 +46,16 @@ class Switchboard:
         active_call = ActiveCall(caller=caller, receiver=receiver)
         self._active_calls.append(active_call)
         return active_call
-        # if raw_call[2][0:2]==LOCAL_PHONE_PREFIX and raw_call[5][0:2]==LOCAL_PHONE_PREFIX:
-        #     caller = lo(id=int(raw_call[0]), name=raw_call[1], phone=raw_call[2])
-        #     reciever = User(id=int(raw_call[3]), name=raw_call[4], phone=raw_call[5])
-        #     active_call = ActiveCall(caller=caller, receiver=reciever)
-        #     self._active_calls.append(active_call)
-        #     return active_call
+       
 
 
     
 
     def get_active_calls_count(self) -> int:
-        pass  # Удалите `pass` и пишите ваш код
+        return len(self._active_calls)
+       
 
     def get_cross_border_calls_count(self) -> int:
-        pass  # Удалите `pass` и пишите ваш код
+        return len([call for call in self._active_calls if call.is_cross_border])
+    
 
-tst =Switchboard()
-tst.register_call("1001,Иван Петров,+71234567890,1085,Адам Яковлев,+71255556666")
